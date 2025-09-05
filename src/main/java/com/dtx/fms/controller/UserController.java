@@ -1,7 +1,7 @@
 package com.dtx.fms.controller;
 
 import com.dtx.fms.entity.User;
-import com.dtx.fms.response.APIResponse;
+import com.dtx.fms.dto.APIResponse;
 import com.dtx.fms.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

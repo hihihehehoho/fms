@@ -1,9 +1,12 @@
 package com.dtx.fms.exception;
 
-import com.dtx.fms.response.APIResponse;
+import com.dtx.fms.dto.APIResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -48,6 +51,22 @@ public class GlobalExceptionHandler {
         log.error("Bad request: {}", ex.getMessage());
         APIResponse<Object> response = APIResponse.badRequest(ex.getMessage());
         return ResponseEntity.badRequest().body(response);
+    }
+
+    @ExceptionHandler({AuthenticationException.class, BadCredentialsException.class})
+    public ResponseEntity<APIResponse<Object>> handleAuthenticationException(
+            Exception ex, WebRequest request) {
+        log.error("Authentication failed: {}", ex.getMessage());
+        APIResponse<Object> response = APIResponse.unauthorized("Authentication failed: " + ex.getMessage());
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<APIResponse<Object>> handleAccessDeniedException(
+            AccessDeniedException ex, WebRequest request) {
+        log.error("Access denied: {}", ex.getMessage());
+        APIResponse<Object> response = APIResponse.forbidden("Access denied: " + ex.getMessage());
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
     }
 
     @ExceptionHandler(Exception.class)

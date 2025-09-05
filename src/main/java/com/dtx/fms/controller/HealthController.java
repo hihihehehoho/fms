@@ -1,6 +1,6 @@
 package com.dtx.fms.controller;
 
-import com.dtx.fms.response.APIResponse;
+import com.dtx.fms.dto.APIResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;

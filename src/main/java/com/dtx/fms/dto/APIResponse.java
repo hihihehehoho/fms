@@ -1,4 +1,4 @@
-package com.dtx.fms.response;
+package com.dtx.fms.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -43,6 +43,14 @@ public class APIResponse<T> {
     // Error responses
     public static <T> APIResponse<T> badRequest(String message) {
         return new APIResponse<>(HttpStatus.BAD_REQUEST, message, null);
+    }
+    
+    public static <T> APIResponse<T> unauthorized(String message) {
+        return new APIResponse<>(HttpStatus.UNAUTHORIZED, message, null);
+    }
+    
+    public static <T> APIResponse<T> forbidden(String message) {
+        return new APIResponse<>(HttpStatus.FORBIDDEN, message, null);
     }
     
     public static <T> APIResponse<T> notFound(String message) {
